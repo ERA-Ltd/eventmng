@@ -33,6 +33,8 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -46,3 +48,32 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# Node.js dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+logs/
+
+# Temporary and backup files
+*.tmp
+*.save
+*.swp
+
+# Private keys
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Claude personal settings
+.claude/settings.local.json
+CLAUDE.local.md
