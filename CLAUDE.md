@@ -11,6 +11,36 @@ specifications.
 Do not assume or implement business requirements that have not
 been explicitly defined.
 
+## Users and Access
+
+- Main application: tenant staff only.
+- Portals: participants (for example speakers) and sponsors log in
+  here. They never log in to the main application.
+
+Treat the two as separate access areas. A portal session must never
+grant access to main application endpoints. Enforce this in the
+backend, not only in the UI.
+
+## Multi-Tenancy
+
+Each tenant has its own subdomain: `{tenant}.<app-domain>`.
+
+- One shared database. Every tenant-owned table has a tenant_id.
+- Enforce isolation with PostgreSQL Row-Level Security (ENABLE and
+  FORCE), in addition to filtering in the application.
+- The application must connect with a role that is not a superuser
+  and does not have BYPASSRLS. The POSTGRES_USER created by the
+  postgres image is a superuser: do not use it at runtime.
+  Migrations run with a separate owner role.
+- Set the tenant per transaction, for example with
+  set_config('app.tenant_id', $1, true).
+- Resolve the tenant from the request host on the server. Never
+  trust a tenant id sent by the client.
+- A session is valid only on the subdomain of its tenant. Use
+  host-only cookies.
+- Every tenant-owned feature needs a test proving that one tenant
+  cannot read or change another tenant's data.
+
 ## Technology Stack
 
 Frontend:
